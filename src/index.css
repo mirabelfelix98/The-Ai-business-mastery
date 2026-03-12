@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;0,700;0,900;1,300;1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-bg-base: #F4F7FF;
+  --color-bg-alt: #ECF0FB;
+  --color-bg-dark: #080D1C;
+  --color-hero-tint: #E0EAFF;
+  --color-accent: #1A6BFF;
+  --color-accent-soft: rgba(26,107,255,0.10);
+  --color-accent-mid: rgba(26,107,255,0.22);
+  --color-text-hero: #070C1A;
+  --color-text-primary: #1A1A1A;
+  --color-text-secondary: #606060;
+  --color-text-muted: #A0A0A0;
+  --color-text-on-dark: #F0EDE8;
+  --color-border-warm: rgba(0,0,0,0.07);
+  
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-accent) transparent;
+  }
+  body {
+    @apply font-body bg-bg-base text-text-primary overflow-x-hidden;
+    line-height: 1.8;
+  }
+}
+
+@layer utilities {
+  .ease-premium {
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .text-hero-size {
+    font-size: clamp(52px, 7.5vw, 116px);
+  }
+  .text-display-size {
+    font-size: clamp(34px, 4vw, 68px);
+  }
+  .text-section-size {
+    font-size: clamp(26px, 3vw, 50px);
+  }
+  .text-card-size {
+    font-size: clamp(18px, 2vw, 23px);
+  }
+}
+
+/* Custom animations that are easier in CSS */
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-ticker {
+  animation: ticker 45s linear infinite;
+}
+
+@keyframes bounceDown {
+  0%, 100% { transform: rotate(45deg) translateY(0); }
+  50% { transform: rotate(45deg) translateY(5px); }
+}
+.animate-bounce-down {
+  animation: bounceDown 1.8s infinite ease-in-out;
+}
